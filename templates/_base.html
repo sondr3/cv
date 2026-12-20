@@ -1,0 +1,46 @@
+{% set summary = locale.cv.name ~ " — " ~ locale.cv.tagline if locale else description %}
+<!doctype html>
+<html lang="{{ locale.lang if locale else 'en' }}">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ summary }}"/>
+    <meta name="generator" content="statisk"/>
+
+    <meta name="color-scheme" content="light dark"/>
+    <script>
+        try {
+            const theme = localStorage.getItem("theme");
+            if (theme === "light" || theme === "dark") {
+                document.querySelector('meta[name="color-scheme"]').content = theme;
+            }
+        } catch {}
+    </script>
+
+    <link rel="canonical" href="{{ canonical_url }}"/>
+    {% for alternate in data.locales %}
+    <link rel="alternate" hreflang="{{ alternate.lang }}" href="{{ alternate.url }}"/>
+    {% endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ data.locales[0].url }}"/>
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32"/>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+    <link rel="sitemap" href="/sitemap.xml"/>
+
+    <link rel="preload" href="/fonts/Piazzolla.woff2" as="font" type="font/woff2" crossorigin/>
+    <link rel="preload" href="/fonts/Inconsolata.woff2" as="font" type="font/woff2" crossorigin/>
+    <link rel="stylesheet" href="/{{ get_asset('styles.css') }}"/>
+    <script type="module" src="/{{ get_asset('theme.js') }}"></script>
+
+    <meta property="og:type" content="profile"/>
+    <meta property="og:title" content="{{ title }}"/>
+    <meta property="og:description" content="{{ summary }}"/>
+    <meta property="og:url" content="{{ canonical_url }}"/>
+    <meta property="og:locale" content="{{ locale.og_locale if locale else 'en_US' }}"/>
+</head>
+<body>
+{% block content %}{% endblock %}
+</body>
+</html>

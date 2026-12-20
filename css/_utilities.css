@@ -1,0 +1,18 @@
+.muted {
+  color: var(--text-muted);
+}
+
+.subtle {
+  color: var(--text-subtle);
+}
+
+.small {
+  font-size: var(--text-sm);
+  line-height: calc(1.25 / 0.875);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: calc(1.25 / 0.875);
+}
