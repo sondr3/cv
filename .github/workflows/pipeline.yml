@@ -62,7 +62,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           files: |
-            publish/norwegian.pdf
+            public/norwegian.pdf
             public/english.pdf
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
