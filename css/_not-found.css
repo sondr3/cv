@@ -1,0 +1,42 @@
+.not-found {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  min-block-size: 100svh;
+  padding-inline: var(--page-gutter);
+  text-align: center;
+
+  .code {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-7xl);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .muted {
+    font-size: var(--text-lg);
+    line-height: calc(1.75 / 1.125);
+  }
+
+  nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  a {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: calc(1.25 / 0.875);
+    text-decoration: underline var(--accent-line-strong);
+    text-underline-offset: 2px;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}

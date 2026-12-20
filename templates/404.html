@@ -1,0 +1,17 @@
++++
+title = "404 — Sondre Aasemoen"
+description = "Page not found"
++++
+
+{% extends "_base.html" %}
+
+{% block content %}
+<main class="not-found">
+    <p class="code">404</p>
+    <p class="muted">Page not found · <span lang="no">Siden finnes ikke</span></p>
+    <nav>
+        <a href="/">English CV</a>
+        <a href="/no/" hreflang="no" lang="no">Norsk CV</a>
+    </nav>
+</main>
+{% endblock %}

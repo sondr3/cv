@@ -1,13 +1,9 @@
-[monorepo]
-config_roots = ["content"]
-
 [tools]
-pnpm = "latest"
 typst = "latest"
 typstyle = "latest"
-node = "latest"
 tombi = "latest"
 cue = "latest"
+"github:sondr3/statisk" = "0.4.1"
 
 [settings]
 lockfile = true
@@ -15,9 +11,34 @@ lockfile = true
 [env]
 _.file = { path = ".env", redact = true }
 
-[tasks.build]
-depends = ["//content:build"]
-run = "pnpm build"
+[tasks.lint]
+dir = "content"
+run = "cue vet -c"
 
 [tasks.format]
-run = "pnpm format"
+dir = "content"
+run = """
+cue fmt
+typstyle --inplace norwegian.typ english.typ template.typ
+"""
+
+[tasks.resume]
+description = "Export the resume to JSON and build the PDFs"
+dir = "content"
+env.MY_EMAIL = { default = "hello@example.org" }
+env.MY_PHONE = { default = "81549300" }
+run = """
+set -e
+for lang in norwegian english; do
+  cue export . -t "email=$MY_EMAIL" -t "phone=$MY_PHONE" -e $lang -f -o $lang.json
+  typst compile $lang.typ ../public/$lang.pdf
+done
+"""
+
+[tasks.build]
+depends = ["resume"]
+run = "statisk build"
+
+[tasks.dev]
+depends = ["resume"]
+run = "statisk dev"

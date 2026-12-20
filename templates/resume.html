@@ -1,0 +1,114 @@
++++
+title = "Sondre Aasemoen — CV"
++++
+
+{% extends "_base.html" %}
+{% from "_icon.html" import icon %}
+
+{% macro tags(items) %}
+<ul class="tags">
+    {% for item in items %}
+    <li>{{ item }}</li>
+    {% endfor %}
+</ul>
+{% endmacro %}
+
+{% block content %}
+{% set cv = locale.cv %}
+{% set t = locale.t %}
+<main class="resume">
+    <header>
+        <div class="masthead">
+            <h1>{{ cv.name }}</h1>
+            <div class="controls">
+                <a class="language" href="{{ other.path }}" hreflang="{{ other.lang }}" rel="alternate">{{ other.name }}</a>
+                <div class="theme-switch" role="group" aria-label="{{ t.theme }}">
+                    {% for value, symbol, label in [
+                        ("light", "sun", t.theme_light),
+                        ("dark", "moon", t.theme_dark),
+                        ("system", "monitor", t.theme_system),
+                    ] %}
+                    <button type="button" data-theme-value="{{ value }}" aria-label="{{ label }}" title="{{ label }}">
+                        {{ icon(symbol) }}
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <p class="tagline">{{ cv.tagline }}</p>
+
+        <ul class="socials">
+            {% for social in cv.socials if social.type != "Phone" %}
+            <li>
+                {% if social.type == "Email" %}
+                <a href="mailto:{{ social.link }}">{{ icon("email") }} {{ social.link }}</a>
+                {% else %}
+                <a href="{{ social.link }}">{{ icon(social.type | lower) }} {{ social.title }}</a>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+
+        <a class="download" href="{{ locale.pdf }}">{{ t.download_pdf }} ↓</a>
+    </header>
+
+    <section>
+        <h2>{{ t.about }}</h2>
+        <p class="about">{{ cv.about }}</p>
+    </section>
+
+    <section>
+        <h2>{{ t.education }}</h2>
+        <div class="entries">
+            {% for degree in cv.education %}
+            <article>
+                <div class="row">
+                    <h3>{{ degree.degree }}</h3>
+                    <p class="subtle">{{ degree.university }}</p>
+                </div>
+                <div class="row">
+                    <p class="muted">{{ degree.title }}</p>
+                    <p class="subtle mono">{{ degree.start }}–{{ degree.end }}</p>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section>
+        <h2>{{ t.experience }}</h2>
+        <div class="entries jobs">
+            {% for job in cv.experience %}
+            <article>
+                <div class="row">
+                    <h3>{{ job.position }}</h3>
+                    <p class="subtle mono">{{ job.start }}–{{ job.end | default(t.present) }}</p>
+                </div>
+                <div class="row">
+                    <p class="muted company">{{ job.company }}</p>
+                    <p class="subtle small">{{ job.location }}</p>
+                </div>
+                <ul class="highlights">
+                    {% for line in job.about %}
+                    <li>{{ line }}</li>
+                    {% endfor %}
+                </ul>
+                {{ tags(job.technologies) }}
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section>
+        <h2>{{ t.skills }}</h2>
+        <div class="skills">
+            {% for group in ["languages", "technologies", "workflow", "personal"] %}
+            <div>
+                <h3 class="subtle mono">{{ t[group] }}</h3>
+                {{ tags(cv.skills[group]) }}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+{% endblock %}

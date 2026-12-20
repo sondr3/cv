@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    {% for page in pages %}
+    <url>
+        <loc>{{ page.canonical_url | safe }}</loc>
+        {% for alternate in data.locales %}
+        <xhtml:link rel="alternate" hreflang="{{ alternate.lang }}" href="{{ alternate.url | safe }}"/>
+        {% endfor %}
+    </url>
+    {% endfor %}
+</urlset>

@@ -21,24 +21,8 @@ jobs:
           cache: true
           experimental: true
 
-      - id: pnpm-cache-path
-        name: pnpm cache path
-        shell: bash
-        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
-
-      - id: pnpm-cache
-        name: restore pnpm cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: ${{ steps.pnpm-cache-path.outputs.path }}
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: ${{ runner.os }}-pnpm-
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
       - name: Check formatting
-        run: mise //...:format
+        run: mise format
 
       - name: Check if things are dirty
         run: |-
@@ -50,7 +34,7 @@ jobs:
           fi
 
       - name: Build
-        run: mise //...:build
+        run: mise build
         env:
           MY_EMAIL: ${{ secrets.MY_EMAIL }}
           MY_PHONE: ${{ secrets.MY_PHONE }}
@@ -68,7 +52,7 @@ jobs:
 
       - name: Sync to server
         if: startsWith(github.ref, 'refs/tags/v')
-        run: rsync -rlptcv --delete --chmod=D2755,F644 dist/ $USER@$HOST:cv.eons.io/
+        run: rsync -rlptcv --delete --chmod=D2755,F644 _dist/ $USER@$HOST:cv.eons.io/
         env:
           USER: ${{ secrets.REMOTE_USER }}
           HOST: ${{ secrets.REMOTE_HOST }}

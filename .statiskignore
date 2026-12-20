@@ -1,0 +1,5 @@
+# The Typst files in content/ build the PDFs, they are not pages of the site
+content/*.typ
+
+# The PDFs are ignored by git, but they are part of the site
+!public/*.pdf
